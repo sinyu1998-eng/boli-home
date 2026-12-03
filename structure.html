@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柏丽家居 · 项目交付索引｜结构化总览</title>
+<meta name="description" content="柏丽家居官网与客户经营系统 · 结构化交付索引：品牌主页、整体方案中心、现场 3D 体验、获客·说服·管理闭环，以及决议与督办清单。">
+<style>
+:root{--navy:#0f1b2d;--navy2:#16263e;--gold:#c9a227;--gold2:#e0c169;--ink:#1c2530;--mut:#6b7684;--line:#e4e8ee;--bg:#f6f7f9;--card:#fff;--green:#1f8a5b;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+/* 顶栏 */
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 0;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font-size:21px;letter-spacing:.5px;color:#fff}
+.brand span{font-size:12px;color:var(--gold2);letter-spacing:2px}
+.top-links{display:flex;gap:10px;flex-wrap:wrap}
+.top-links a{font-size:12.5px;padding:7px 13px;border:1px solid rgba(255,255,255,.25);border-radius:6px;color:#e8edf4;transition:.2s}
+.top-links a:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.top-links a.hi{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+/* 首屏 */
+.hero{padding:44px 0 30px}
+.kicker{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:32px;line-height:1.3;letter-spacing:.5px;margin-bottom:14px}
+.sub{font-size:15px;color:var(--mut);max-width:760px}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pill{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 14px;color:var(--mut)}
+.pill b{color:var(--ink)}
+/* 章节 */
+section{padding:22px 0}
+h2{font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:4px;height:20px;background:var(--gold);border-radius:2px;display:inline-block}
+.lead{font-size:13.5px;color:var(--mut);margin-bottom:18px}
+/* 四板块 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.2s}
+.mod:hover{box-shadow:0 8px 26px rgba(15,27,45,.09);transform:translateY(-2px);border-color:var(--gold)}
+.mod .n{position:absolute;right:14px;top:8px;font-size:40px;font-weight:800;color:#f0f2f5}
+.mod .tag{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:700;margin-bottom:8px}
+.mod h3{font-size:16px;margin-bottom:8px}
+.mod p{font-size:12.5px;color:var(--mut);margin-bottom:14px;flex:1}
+.mod .pages{display:flex;flex-wrap:wrap;gap:6px}
+.mod .pages a{font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 9px;color:var(--navy2);transition:.15s}
+.mod .pages a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* 闭环 */
+.flow{background:linear-gradient(135deg,#12213a,#1b3050);border-radius:14px;padding:26px;color:#fff}
+.flow .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:16px}
+.stage .s-h{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.stage .s-b{font-size:12.5px;color:#d7e0ec;line-height:1.9}
+.stage .s-b b{color:#fff}
+.arrow{text-align:center;color:var(--gold);font-size:12px;margin-top:14px;letter-spacing:1px}
+/* 目录树 */
+.tree{background:#0d1522;color:#cbd6e4;border-radius:12px;padding:22px;font-family:"SF Mono",Consolas,Monaco,monospace;font-size:12.5px;line-height:1.95;overflow-x:auto}
+.tree .c{color:#6f8199}.tree .d{color:var(--gold2);font-weight:700}.tree .f{color:#9fd0ff}.tree .note{color:#5f7189}
+/* 两栏 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{font-size:15px;margin-bottom:12px;color:var(--navy)}
+/* 决议表 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.5px;background:#fafbfc}
+td .who{color:var(--navy2);font-weight:600}
+td .when{color:var(--red);font-weight:600;white-space:nowrap}
+/* 督办勾选 */
+.todo{list-style:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;user-select:none}
+.todo li:last-child{border-bottom:none}
+.todo input{margin-top:4px;width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.todo li.done span{text-decoration:line-through;color:#9aa4b0}
+.todo .own{font-size:11px;color:var(--mut);margin-left:auto;white-space:nowrap;padding-left:10px}
+/* 待确认 */
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.q{background:#fff;border:1px dashed #d9c48a;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#5a5340}
+.q b{color:var(--navy)}
+/* 底注 */
+.note-box{background:#fff8ec;border:1px solid #f0e0bb;border-radius:10px;padding:16px 18px;font-size:12.5px;color:#6a5f45;line-height:1.9}
+footer{background:var(--navy);color:#9fb0c4;text-align:center;padding:26px 0;font-size:12px;margin-top:20px}
+footer a{color:var(--gold2)}
+@media(max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}.flow .stages{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:520px){h1{font-size:25px}.grid4{grid-template-columns:1fr}.qs{grid-template-columns:1fr}.mod .n{font-size:32px}.top{justify-content:center;text-align:center}.tree{font-size:11px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand"><b>柏丽家居</b><span>NOBILIA · 交付索引</span></div>
+    <div class="top-links">
+      <a class="hi" href="index.html">官网首页</a>
+      <a href="https://github.com/sinyu1998-eng/boli-home" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="README.md" target="_blank">结构说明</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Structured Delivery Index · 2026-12-03</div>
+    <h1>柏丽家居官网 · 结构化交付索引</h1>
+    <p class="sub">这一页把「我们给柏丽做的整套东西」按结构摊开：四大板块、每一页的用途、获客→说服→管理的数据闭环、目录结构、以及还没闭环的决议与待办。点任意板块即可进入对应页面。</p>
+    <div class="meta-row">
+      <span class="pill">独立仓库 <b>boli-home</b></span>
+      <span class="pill">页面 <b>4 板块 · 16 页</b></span>
+      <span class="pill">闭环 <b>获得 · 说服 · 管理</b></span>
+      <span class="pill">数据 <b>浏览器本地 · 演示</b></span>
+    </div>
+  </div>
+
+  <!-- 四板块 -->
+  <section>
+    <h2>四大板块</h2>
+    <p class="lead">从「品牌展示」到「客户经营」，每一块解决一件事，页面之间数据同源、可互相跳转。</p>
+    <div class="grid4">
+      <div class="mod">
+        <span class="n">01</span>
+        <div class="tag">BRAND</div>
+        <h3>品牌主页</h3>
+        <p>对外的官网门面：现状诊断、全链路 AI 管理、四层架构、试点计划、官方联系方式与公众号二维码。</p>
+        <div class="pages">
+          <a href="index.html">官网首页</a>
+          <a href="workbench.html">云上工作台</a>
+        </div>
+      </div>
+      <div class="mod">
+        <span class="n">02</span>
+        <div class="tag">PLAN</div>
+        <h3>整体方案中心</h3>
+        <p>基于会议纪要、现场实拍与行业调研校准的整体方案，含 4 个可演示 Demo 与决议清单。</p>
+        <div class="pages">
+          <a href="plan/index.html">方案总览</a>
+          <a href="plan/live.html">实时方案台</a>
+          <a href="plan/daily.html">接待日报</a>
+          <a href="plan/cockpit.html">经营参谋</a>
+        </div>
+      </div>
+      <div class="mod">
+        <span class="n">03</span>
+        <div class="tag">EXPERIENCE</div>
+        <h3>现场 3D 体验</h3>
+        <p>用现场实拍做的沉浸式到店预览，接待官引导、问答与预约，含无网可演示的单文件版。</p>
+        <div class="pages">
+          <a href="experience/index.html">3D 体验 / 预约</a>
+          <a href="experience/nobilia-house-体验版-单文件.html">离线单文件</a>
+        </div>
+      </div>
+      <div class="mod">
+        <span class="n">04</span>
+        <div class="tag">CUSTOMER OS</div>
+        <h3>客户经营系统</h3>
+        <p>针对「获得 + 说服 + 管理」痛点设计的 8 环节闭环，单一客户 ID 贯穿、云帆统一管理落点。</p>
+        <div class="pages">
+          <a href="os/index.html">经营总台</a>
+          <a href="os/stores.html">门店·案例</a>
+          <a href="os/booking.html">预约</a>
+          <a href="os/survey.html">需求采集</a>
+          <a href="os/handle.html">实时方案台</a>
+          <a href="os/proposal.html">方案交付</a>
+          <a href="os/followup.html">Follow-up</a>
+          <a href="os/crm.html">客户管理</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 闭环 -->
+  <section>
+    <h2>获客 → 说服 → 管理 · 数据闭环</h2>
+    <p class="lead">公司当前痛点是「获得 + 说服 + 管理客户」。这套系统按三段设计，客户数据一次录入、全程流转。</p>
+    <div class="flow">
+      <div class="stages">
+        <div class="stage">
+          <div class="s-h">① 获得 GET</div>
+          <div class="s-b"><b>门店·案例</b> 用实拍打动 → <b>预约</b> 提交即自动建档 → <b>需求采集</b> 客户自助填 34 项大家居调研表。线索不再散落在销售微信里。</div>
+        </div>
+        <div class="stage">
+          <div class="s-h">② 说服 CONVINCE</div>
+          <div class="s-b"><b>实时方案台</b> 边聊边生成方案与需求记录表 → <b>方案交付</b> 到店后一页方案 → <b>Follow-up</b> 按 SLA 节奏跟进，把「说服」变成可复盘的标准化动作。</div>
+        </div>
+        <div class="stage">
+          <div class="s-h">③ 管理 MANAGE</div>
+          <div class="s-b"><b>客户管理 CRM</b> 漏斗 / 360 画像 / 阶段推进 → <b>云帆经营总台</b> 集中看进度、转化、预警与督办。这是「在云帆内做一个管理」的落点。</div>
+        </div>
+      </div>
+      <div class="arrow">预约 → 建档 → 采集 → 方案 → 交付 → 跟进 → 成交 → 复盘　·　单一客户 ID 贯穿，浏览器本地持久化</div>
+    </div>
+  </section>
+
+  <!-- 目录树 -->
+  <section>
+    <h2>仓库目录结构</h2>
+    <p class="lead">新仓库 <b>sinyu1998-eng/boli-home</b> 按板块分目录，源码与素材一一对应，便于工程师接手与版本管理。</p>
+    <div class="tree">
+<span class="d">boli-home/</span>
+├── <span class="f">README.md</span>            <span class="c"># 仓库说明 · 结构 · 部署 · 数据边界</span>
+├── <span class="f">index.html</span>            <span class="c"># 官网首页（品牌主页）</span>
+├── <span class="f">structure.html</span>        <span class="c"># 本页 · 结构化交付索引</span>
+├── <span class="f">workbench.html</span>         <span class="c"># 云上工作台（6 模块）</span>
+├── <span class="d">img/</span>                  <span class="c"># 官方公众号二维码</span>
+│   └── <span class="f">qr_boli.jpg</span>
+├── <span class="d">plan/</span>                 <span class="c"># ② 整体方案中心</span>
+│   ├── <span class="f">index.html</span>          <span class="c"># 方案总览 + 决议清单</span>
+│   ├── <span class="f">live.html</span>           <span class="c"># 实时方案台 + 需求表自动填写</span>
+│   ├── <span class="f">daily.html</span>          <span class="c"># 接待日报与复盘</span>
+│   ├── <span class="f">cockpit.html</span>        <span class="c"># 经营参谋 · 订单诊断预警</span>
+│   └── <span class="d">img/</span>
+├── <span class="d">experience/</span>           <span class="c"># ③ 现场 3D 体验 / 预约</span>
+│   ├── <span class="f">index.html</span>          <span class="c"># 6 屏沉浸式体验</span>
+│   ├── <span class="f">nobilia-house-体验版-单文件.html</span>  <span class="c"># 图片内联 · 无网可演示</span>
+│   └── <span class="d">img/</span>              <span class="c"># 现场实拍 p1–p4 + 二维码</span>
+├── <span class="d">os/</span>                   <span class="c"># ④ 客户经营系统（8 环节）</span>
+│   ├── <span class="f">index.html</span>          <span class="c"># 经营总台</span>
+│   ├── <span class="f">stores.html</span>         <span class="c"># 门店与案例</span>
+│   ├── <span class="f">booking.html</span>        <span class="c"># 预约</span>
+│   ├── <span class="f">survey.html</span>         <span class="c"># 线上需求采集（34 项）</span>
+│   ├── <span class="f">handle.html</span>         <span class="c"># 门店接待 · 实时方案台</span>
+│   ├── <span class="f">proposal.html</span>       <span class="c"># 方案交付</span>
+│   ├── <span class="f">followup.html</span>       <span class="c"># Follow-up 跟进台</span>
+│   ├── <span class="f">crm.html</span>            <span class="c"># 客户管理</span>
+│   ├── <span class="f">app.css</span> / <span class="f">store.js</span>    <span class="c"># 共用视觉系统 / 共享数据层</span>
+│   └── <span class="d">img/</span>              <span class="c"># 门店与案例实拍 9 张</span>
+└── <span class="d">docs/</span>                 <span class="c"># 结构化文档</span>
+    ├── <span class="f">事实校准与业务依据.md</span>
+    ├── <span class="f">决议-责任人-时限.md</span>
+    └── <span class="f">部署与数据说明.md</span>
+    </div>
+  </section>
+
+  <!-- 两栏：决议 + 督办 -->
+  <section>
+    <div class="two">
+      <div class="panel">
+        <h3>决议清单（本版已定）</h3>
+        <table>
+          <thead><tr><th>决议事项</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td>品牌口径</td><td><b>柏丽家居</b>（nobilia），非柏丽集团 / 博丽</td></tr>
+            <tr><td>展厅位置</td><td>杭州三墩 · 红星美凯龙（非滨江）</td></tr>
+            <tr><td>核心功能</td><td>边聊边实时生成方案 + 自动填需求表</td></tr>
+            <tr><td>系统定位</td><td>获客→说服→管理闭环，云帆统一管理</td></tr>
+            <tr><td>交付方式</td><td>独立仓库 boli-home + GitHub Pages</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>督办清单（点选可勾选，自动保存）</h3>
+        <ul class="todo" id="todo">
+          <li data-k="1"><input type="checkbox"><span>补门店直线 / 顾问手机、对客业务邮箱</span><span class="own">柏丽门店 · 定稿前</span></li>
+          <li data-k="2"><input type="checkbox"><span>出《门店录音与会话转写告知书》+ 个人信息合规评估</span><span class="own">云帆法务 · 试点前</span></li>
+          <li data-k="3"><input type="checkbox"><span>提供现有 CRM / ERP 接口清单与只读权限</span><span class="own">柏丽 IT · 对接前</span></li>
+          <li data-k="4"><input type="checkbox"><span>确认 3–5 个小试点客户名单</span><span class="own">双方 · 启动前</span></li>
+          <li data-k="5"><input type="checkbox"><span>品牌与主体书面确认（对外发布前）</span><span class="own">双方 · 发布前</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 待确认 -->
+  <section>
+    <h2>待确认项</h2>
+    <p class="lead">以下信息截图或材料未包含，页面里一律留白、不猜测，需柏丽方书面补齐。</p>
+    <div class="qs">
+      <div class="q"><b>联系方式</b>：门店直线电话、顾问手机号、对客业务邮箱。</div>
+      <div class="q"><b>展厅信息</b>：三墩展厅完整门牌号、营业时间、预约制规则。</div>
+      <div class="q"><b>系统对接</b>：现有 CRM / ERP 名称、接口清单、只读权限范围。</div>
+      <div class="q"><b>试点范围</b>：3–5 个试点客户、门店名单与会话转写同意。</div>
+    </div>
+  </section>
+
+  <!-- 边界说明 -->
+  <section>
+    <div class="note-box">
+      <b>数据与技术边界</b>：当前客户 / 方案 / 跟进数据存于浏览器本地（localStorage），均为模拟演示数据；页面为纯静态站，无服务端、不上传原始音频。正式商用需由云帆接入门店语音转写、产品库 / 价格库与柏丽现有 CRM / ERP，并完成会话转写告知与个人信息保护合规评估。电话未猜测、留白待补，与此前各版口径一致。
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">柏丽家居 · 结构化交付索引　|　<a href="https://github.com/sinyu1998-eng/boli-home" target="_blank" rel="noopener">GitHub 仓库</a>　|　<a href="index.html">返回官网首页</a>　|　2026-12-03</div>
+</footer>
+
+<script>
+(function(){
+  var KEY='boli_structure_todo_v1', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
+  var lis=[].slice.call(document.querySelectorAll('#todo li'));
+  lis.forEach(function(li){
+    var k=li.dataset.k, cb=li.querySelector('input');
+    if(saved[k]){cb.checked=true;li.classList.add('done');}
+    cb.addEventListener('change',function(){
+      li.classList.toggle('done',cb.checked);
+      saved[k]=cb.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

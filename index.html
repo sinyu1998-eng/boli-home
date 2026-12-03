@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柏丽家居 × 青袖科技 · 全链路 AI 管理</title>
+<style>
+:root{
+  --navy:#0e1c33; --navy2:#16294a; --gold:#c9a45c; --gold2:#e2c088;
+  --ink:#1c2b3a; --muted:#5a6b80; --bg:#f6f7f9; --card:#ffffff;
+  --line:#e3e7ee; --green:#2e8b6e; --ok:#3d9a75;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,28,51,.96);backdrop-filter:blur(8px)}
+.navin{max-width:1120px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fff;font-weight:700;font-size:16px;letter-spacing:.5px}
+.brand b{color:var(--gold2);font-weight:700}
+.navlinks{display:flex;gap:22px}
+.navlinks a{color:#c6d2e4;font-size:13.5px}
+.navlinks a:hover{color:#fff}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* hero */
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1d3a63 100%);color:#fff;padding:76px 0 66px}
+.hero .kicker{color:var(--gold2);font-size:14px;letter-spacing:3px;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.3;font-weight:800;max-width:760px}
+.hero h1 span{color:var(--gold2)}
+.hero p.sub{margin-top:18px;font-size:16.5px;color:#b9c7dc;max-width:680px}
+.hero .stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 20px;min-width:150px}
+.hstat b{display:block;font-size:24px;color:#fff}
+.hstat span{font-size:12.5px;color:#a9b8ce}
+@media(max-width:760px){.hero h1{font-size:28px}.hero{padding:52px 0 46px}}
+
+/* section base */
+section{padding:64px 0}
+.sec-tag{color:var(--gold);font-size:13px;letter-spacing:2.5px;font-weight:700;margin-bottom:10px}
+h2{font-size:28px;font-weight:800;color:var(--navy);line-height:1.35}
+.sec-sub{color:var(--muted);margin-top:10px;max-width:720px}
+.sec-head{margin-bottom:34px}
+
+/* pain */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;border-top:4px solid #c25b4e}
+.pain h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.pain p{font-size:14px;color:var(--muted)}
+.pain .ans{margin-top:12px;font-size:13.5px;color:var(--green);font-weight:600}
+@media(max-width:760px){.pains{grid-template-columns:1fr}.pains-five{grid-template-columns:1fr 1fr}}
+
+/* stages */
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.stage-head{display:flex;align-items:center;gap:14px;padding:18px 22px;background:#f0f3f8}
+.stage-num{width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0}
+.stage-head h3{font-size:17.5px;color:var(--navy)}
+.stage-head .from{margin-left:auto;font-size:12px;color:var(--muted);max-width:340px;text-align:right}
+@media(max-width:760px){.stage-head{flex-wrap:wrap}.stage-head .from{text-align:left;width:100%;margin-left:52px}}
+.stage-body{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.stage-body{grid-template-columns:1fr}}
+.scol h4{font-size:13.5px;color:var(--gold);letter-spacing:1px;margin-bottom:10px;font-weight:700}
+.scol ul{list-style:none}
+.scol li{font-size:14px;padding:6px 0 6px 18px;position:relative;color:var(--ink)}
+.scol li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* glasses */
+.glasses{background:linear-gradient(135deg,#121f38,#1d3a63);color:#fff;border-radius:16px;padding:36px 34px}
+.glasses h2{color:#fff}
+.glasses .sec-sub{color:#b9c7dc}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.gcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px}
+.gcard b{display:block;font-size:15px;color:var(--gold2);margin-bottom:8px}
+.gcard span{font-size:13px;color:#c6d2e4;line-height:1.6}
+@media(max-width:980px){.ggrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+
+/* efficiency */
+.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.ks{grid-template-columns:1fr 1fr}}
+.quotewarn{margin-top:26px;background:#fff8ec;border:1px solid #ecd9b0;border-radius:12px;padding:16px 20px;font-size:13.5px;color:#7a5b1e}
+
+/* why */
+.whys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.why b{display:block;color:var(--navy);font-size:16px;margin-bottom:8px}
+.why p{font-size:13.5px;color:var(--muted)}
+@media(max-width:760px){.whys{grid-template-columns:1fr}}
+
+/* cta */
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:40px 34px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#b9c7dc;margin-top:10px}
+.cta .btn{display:inline-block;margin-top:22px;background:var(--gold);color:#1c1608;font-weight:700;padding:13px 34px;border-radius:10px;font-size:15px}
+.cta .lite{display:block;margin-top:14px;font-size:12.5px;color:#8fa0ba}
+
+footer{background:#0a1526;color:#7f90aa;padding:26px 0;font-size:12.5px;text-align:center}
+footer b{color:#c6d2e4}
+
+/* contact block */
+.contact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin-top:26px}
+.contact h3{font-size:20px;color:var(--navy);margin-bottom:6px}
+.contact .lead{font-size:13px;color:var(--muted);margin-bottom:20px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 190px;gap:18px}
+.cgrid .cc{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.cgrid .cc .badge{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.5px;margin-bottom:8px}
+.cgrid .cc h4{font-size:15px;color:var(--navy);margin-bottom:8px}
+.cgrid .cc p{font-size:12.5px;color:var(--muted);line-height:1.85}
+.cgrid .cc p a{color:var(--green);word-break:break-all}
+.cgrid .cc .code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#40506a}
+.cgrid .qr{text-align:center}
+.cgrid .qr img{width:132px;height:132px;border-radius:8px;border:1px solid var(--line)}
+.cgrid .qr p{font-size:11.5px;margin-top:8px}
+.cblank{margin-top:18px;background:#fff8ec;border:1px solid #ecd9b0;border-radius:10px;padding:13px 16px;font-size:12.5px;color:#7a5b1e}
+.demos{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.demos a{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px}
+.demos a.core{background:var(--gold);color:#1c1608}
+.demos a:hover{opacity:.88}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.cgrid .qr img{width:120px;height:120px}}
+
+/* 客户经营系统闭环条 */
+.oscall{background:#fff;border-bottom:1px solid var(--line)}
+.oscall .wrap{padding-top:30px;padding-bottom:30px}
+.osc-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.osc-hd h2{font-size:20px;color:var(--navy);font-weight:800}
+.osc-hd .go{font-size:13px;color:var(--blue);font-weight:700}
+.osc-hd .go:hover{text-decoration:underline}
+.osc-sub{font-size:13px;color:var(--muted);margin-bottom:16px;max-width:820px}
+.osc-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.osc-3 .blk{border-radius:10px;padding:11px 14px;color:#fff;font-size:12.5px}
+.osc-3 .blk b{display:block;font-size:14px;margin-bottom:2px}
+.osc-3 .a{background:linear-gradient(135deg,#2f6fb0,#244f83)}
+.osc-3 .b{background:linear-gradient(135deg,#b8862f,#8a6320)}
+.osc-3 .c{background:linear-gradient(135deg,#2e8b6e,#1f6a52)}
+.osc-links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.osc-links a{display:flex;flex-direction:column;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;transition:.15s;border-top:3px solid var(--blue)}
+.osc-links a.p{border-top-color:var(--gold)}
+.osc-links a.m{border-top-color:var(--green)}
+.osc-links a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(28,43,58,.1)}
+.osc-links a b{font-size:13px;color:var(--navy)}
+.osc-links a span{font-size:11px;color:var(--muted);line-height:1.5}
+.osc-links a em{font-style:normal;font-size:10px;color:var(--gold);font-family:monospace;font-weight:700}
+@media(max-width:860px){.osc-3{grid-template-columns:1fr}.osc-links{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.osc-links{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="brand">柏丽家居 × 青袖科技 <b>全链路 AI 管理</b></div>
+    <div class="navlinks">
+      <a href="#pain">现状诊断</a>
+      <a href="#growth">获客方案</a>
+      <a href="#plan">三阶段方案</a>
+      <a href="#glasses">AI 眼镜</a>
+      <a href="#eff">人效引擎</a>
+      <a href="#bench">云上工作台</a>
+      <a href="#trust">顾客决策机制</a>
+      <a href="#why">为什么是我们</a>
+      <a href="#cta">开始试点</a>
+      <a href="https://sinyu1998-eng.github.io/boli-home/os/" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">客户经营系统 ↗</a>
+      <a href="structure.html" style="color:var(--gold2);font-weight:700">项目结构 ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">BERKER · 高定大家居 · 全流程 AI 提效</div>
+    <h1>让 150 个展厅、95 个代理商<br>像一家公司一样<span>高效运转</span></h1>
+    <p class="sub">总部上海 · 全国 150 展厅 · 95 代理商 · 纯进口橱柜浴柜 + 合资工厂门墙柜一体化 + 全屋定制。我们不替你换系统、换人，我们把 AI 装进你现有的流程里：获客、跟进、设计、安装、售后，每个环节看得见、可复盘。</p>
+    <div class="stats">
+      <div class="hstat"><b>3 阶段</b><span>获客跟进 → 安装质管 → 售后复购</span></div>
+      <div class="hstat"><b>150+95</b><span>展厅 + 代理商统一管理</span></div>
+      <div class="hstat"><b>1-3 月</b><span>决策周期全程 AI 跟进</span></div>
+      <div class="hstat"><b>6 周</b><span>10 店试点拿数据</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 客户经营系统闭环条 -->
+<div class="oscall">
+  <div class="wrap">
+    <div class="osc-hd">
+      <h2>把「获得 · 说服 · 管理客户」做成一条跑得通的闭环</h2>
+      <a class="go" href="https://sinyu1998-eng.github.io/boli-home/os/" target="_blank" rel="noopener">进入客户经营系统总台 →</a>
+    </div>
+    <p class="osc-sub">针对柏丽当前最痛的三件事，我们把品牌主页之外的整套流程和系统补齐：从门店与案例获客、线上预约与需求采集，到门店接待实时生成方案、接待后交付方案、持续跟进，最后统一沉淀到云帆客户管理台。点任一环节直接进入对应系统。</p>
+    <div class="osc-3">
+      <div class="blk a"><b>① 获得客户</b>品牌主页 → 门店与案例 → 预约到店 → 线上需求采集</div>
+      <div class="blk b"><b>② 说服客户</b>门店接待实时方案 → 方案交付 → Follow-up 跟进</div>
+      <div class="blk c"><b>③ 管理客户</b>客户档案/漏斗 → 云帆统一经营总台</div>
+    </div>
+    <div class="osc-links">
+      <a href="https://sinyu1998-eng.github.io/boli-home/os/stores.html" target="_blank" rel="noopener"><em>01</em><b>门店 · 案例</b><span>线下门店实景与真实案例库</span></a>
+      <a href="https://sinyu1998-eng.github.io/boli-home/os/booking.html" target="_blank" rel="noopener"><em>02</em><b>预约到店</b><span>提交即自动生成客户线索</span></a>
+      <a href="https://sinyu1998-eng.github.io/boli-home/os/survey.html" target="_blank" rel="noopener"><em>03</em><b>线上需求采集</b><span>真实 34 项大家居调研表</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli-home/os/handle.html" target="_blank" rel="noopener"><em>04</em><b>门店接待 · 实时方案</b><span>边聊边生成方案与需求表（核心）</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli-home/os/proposal.html" target="_blank" rel="noopener"><em>05</em><b>方案交付</b><span>接待后一页方案 + 需求记录表</span></a>
+      <a class="p" href="https://sinyu1998-eng.github.io/boli-home/os/followup.html" target="_blank" rel="noopener"><em>06</em><b>Follow-up</b><span>跟进节奏、话术与 SLA 提醒</span></a>
+      <a class="m" href="https://sinyu1998-eng.github.io/boli-home/os/crm.html" target="_blank" rel="noopener"><em>07</em><b>客户管理</b><span>客户漏斗与 360 画像</span></a>
+      <a class="m" href="https://sinyu1998-eng.github.io/boli-home/os/" target="_blank" rel="noopener"><em>08</em><b>云帆经营总台</b><span>进度、转化、预警集中管理</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- 现状诊断 -->
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">01 现状诊断</div>
+      <h2>两个真问题：内销不够，人效不高</h2>
+      <p class="sec-sub">杨总在对接群里说得非常清楚：第一阶段解决代理商获客、商务跟进、设计跟进的管理；代理商自身的管理体系还处于初期。我们把它拆成两个可度量的根因。</p>
+    </div>
+    <div class="pains">
+      <div class="pain">
+        <h3>① 内销不足：客流分散、转化漏斗看不见</h3>
+        <p>高定客单高、决策周期长，客户散在 150 个展厅、私域和异业推荐里。总部看不到每个店的进店量、留资率、跟进及时率——内销提不上去，先是因为漏斗漏了。</p>
+        <div class="ans">→ AI 方案：门店线索自动回传 + 私信 24h AI 承接 + 异业导流登记，先把漏斗补全</div>
+      </div>
+      <div class="pain">
+        <h3>② 人效不高：好店长靠个人，新人靠摸索</h3>
+        <p>接待话术不统一、需求靠人记、设计师等需求、总部 CRM 只有结果没有过程。一个人的功效上限，决定了一家店的产出上限。</p>
+        <div class="ans">→ AI 方案：接待对话自动质检评分 + SOP 话术库 + AI 陪练，把 best practice 变成标准动作</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三阶段方案 -->
+<section id="plan" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">02 三阶段方案</div>
+      <h2>完全按杨总规划的三阶段落地</h2>
+      <p class="sec-sub">不是我们发明路线，是把杨总群里说的三阶段变成可执行、可验收的工程。</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">1</div><h3>获客 · 商务跟进 · 设计跟进管理</h3><div class="from">杨总原话：解决各代理商痛点，用 AI 解决获客、商务跟进、设计跟进的管理</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>四获客通道数字化：门店留资 / 新媒体私信 24h 承接 / 社区运营 SOP / 异业导流登记分佣</li>
+            <li>AI 商务助手：接待对话自动生成客户档案，预算、风格偏好结构化入 CRM</li>
+            <li>跟进不丢单：每日跟进清单自动推送，超时未跟进自动标红上报</li>
+            <li>设计衔接：客户需求直接流转设计师，省掉二次沟通</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>展厅 CRM 覆盖率 100%（每一条进店线索都有主）</li>
+            <li>私信 / 询价响应时间 &lt; 5 分钟</li>
+            <li>内容产能 ×5（案例库自动生成三平台内容）</li>
+            <li>渠道来源 100% 可归因，异业分佣自动核算</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">2</div><h3>现场安装进度与质量管理</h3><div class="from">杨总原话：享用 AI 技术解决现场安装进度、质量的管理</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>AI 眼镜第一视角：安装现场打胶、封边、收口抓拍，AI 按德系标准判定</li>
+            <li>节点自动跟踪：测量、出图、下单、到货、安装五节点，延期自动预警</li>
+            <li>自动交付报告：每单安装完成即生成图文报告回传总部与客户</li>
+            <li>代理商质管体系从初期直接进入标准化（不给代理加人，加工具）</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>安装节点可视化率 100%</li>
+            <li>质量报告自动生成率 100%，纠纷责任可追溯</li>
+            <li>延期预警提前 ≥ 3 天</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">3</div><h3>售后维护 · 常年跟进 · 复购</h3><div class="from">杨总原话：对交付后的客户进行售后维护，持续常年的跟进</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>AI 接管</h4>
+          <ul>
+            <li>客户终身档案：安装记录、图纸、保修期全部沉淀，报修一句话调取</li>
+            <li>AI 年度回访：交付周年、保养提醒、新品推荐自动触达</li>
+            <li>老带新激励：转介绍登记 + 分佣透明可见</li>
+            <li>售后数据反哺设计端：高频问题进 SOP，少犯错</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>验收指标</h4>
+          <ul>
+            <li>报修响应 &lt; 2 小时，定责时间从"天"到"分钟"</li>
+            <li>老客户年触达率 100%</li>
+            <li>老带新成交占比进入月度看板</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 获客 ROI -->
+<section id="growth" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">03 获客方案</div>
+      <h2>一店 1000 万打底，获客不能再靠"等客上门"</h2>
+      <p class="sec-sub">高定单店投入巨大（还不含人力与运营）。结论只有一个：把获客重心搬到 AI + 新媒体，用内容与私域把"有效客流"筛出来，再进店成交。</p>
+    </div>
+
+    <div class="pains">
+      <div class="pain">
+        <h3>传统模式：门店等客</h3>
+        <p>单店重资产投入，客流靠地段与自然进店；投硬广成本高、无法归因；一次接触不成交，客户就流失——而高定客户 1-3 月才做决定。</p>
+        <div class="ans">→ 结果：成本高、转化率黑箱、慢决策客户全漏掉</div>
+      </div>
+      <div class="pain" style="border-top-color:#2e8b6e">
+        <h3>AI + 新媒体模式：内容筛客、私域养客</h3>
+        <p>案例库自动产出抖音/小红书/视频号内容获客；私信 24h AI 承接留资；进私域后按决策节奏自动培育，到店时已是"热客"。</p>
+        <div class="ans">→ 结果：单客获取成本可控、全链路归因、长决策客户不流失</div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:22px">
+      <div class="stage-head"><div class="stage-num">参</div><h3>打法对标：丝芙兰 × HEB</h3><div class="from">广告营销方案参考零售业两个标杆，迁移到高定场景</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>学丝芙兰：全渠道会员 + 私域分层</h4>
+          <ul>
+            <li>全渠道统一客户档案：抖音、小红书、门店、私域，一个客户一个档案（客户记忆不散）</li>
+            <li>会员分层培育：按意向度分层（浏览/留资/量房/报价），不同层推不同内容</li>
+            <li>权益与复购：软装、床沙发餐灯等低门槛品类做复购入口，带动高定主单</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>学 HEB：社区深耕 + 口碑转介</h4>
+          <ul>
+            <li>把展厅做成"社区店"：围绕周边楼盘、设计师圈子做本地内容与活动</li>
+            <li>体验即广告：交付报告、安装过程可视化本身就是最好的传播素材</li>
+            <li>转介绍机制：老带新分佣透明可见，异业联盟（装修、建材）导流登记</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head"><div class="stage-num">节</div><h3>按客户真实节奏设计：1-3 月决策，3-4 月交付</h3><div class="from">AI 的动作跟着客户的决策周期走，而不是跟着销售的心情走</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>决策期 1-3 月：培育式跟进</h4>
+          <ul>
+            <li>第 1 周：线索入档 + AI 首访，意向分层</li>
+            <li>第 2-4 周：按分层推送案例内容，AI 记录每次互动热度</li>
+            <li>第 5-8 周：邀约量房/到店，AI 商务助手跟进报价</li>
+            <li>第 9-12 周：临门逼单 SOP + 异议应对话术，超时自动标红</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>交付期 3-4 月：节点可视化</h4>
+          <ul>
+            <li>测量→出图→下单→到货→安装五节点自动跟踪，延期预警提前 ≥3 天</li>
+            <li>AI 眼镜安装质检第一视角抓拍，德系标准判定</li>
+            <li>每节点自动向客户推送进度，等待期变成信任积累期</li>
+            <li>交付即生成图文报告 → 转售后跟进与老带新启动</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI 眼镜 -->
+<section id="glasses">
+  <div class="wrap">
+    <div class="glasses">
+      <div class="sec-tag">04 硬件抓手</div>
+      <h2>AI 眼镜：把标准戴在头上</h2>
+      <p class="sec-sub">流程标准化最难的不是写 SOP，是执行。AI 眼镜是唯一能把 SOP、质检、培训同时落地的硬件。</p>
+      <div class="ggrid">
+        <div class="gcard"><b>展厅接待</b><span>4 麦克风无感采集对话 + HUD 实时提示标准话术，新人即战力</span></div>
+        <div class="gcard"><b>安装质检</b><span>第一视角抓拍打胶封边，AI 按德系标准出判定与报告</span></div>
+        <div class="gcard"><b>工厂巡检</b><span>口述异常自动转结构化工单，对接合资工厂现有体系</span></div>
+        <div class="gcard"><b>售前话术训练</b><span>售货员 + 定制师傅双角色 AI 陪练：模拟客户砍价、比价、犹豫，通关才上岗</span></div>
+      </div>
+      <p style="margin-top:22px;font-size:13px;color:#8fa0ba">合规承诺：不做表情与情绪识别、不存原始影像，仅提取文字与质检分数；员工上岗前书面告知并签署同意。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 人效引擎 -->
+<section id="eff" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">05 人效引擎</div>
+      <h2>每个人的功效，AI 来算，不用人报</h2>
+      <p class="sec-sub">杨总核心诉求是"人效低"。我们不靠填表，靠监听到的真实数据给四维分。</p>
+    </div>
+    <div class="ks">
+      <div class="kpi"><b>量</b><span>线索数 · 接待数<br>自动统计</span></div>
+      <div class="kpi"><b>质</b><span>接待质检分<br>定位到句</span></div>
+      <div class="kpi"><b>果</b><span>转化率 · 客单<br>全链路归因</span></div>
+      <div class="kpi"><b>纪</b><span>跟进及时率<br>SOP 执行率</span></div>
+    </div>
+    <div class="stage" style="margin-top:26px">
+      <div class="stage-head"><div class="stage-num">训</div><h3>售前话术培训：售货员 + 定制师傅，两个角色一起练</h3><div class="from">杨总最在意的一件事：话术不统一，客户体验就断在第一句</div></div>
+      <div class="stage-body">
+        <div class="scol"><h4>售货员（展厅接待）</h4>
+          <ul>
+            <li>SOP 标准话术库：开场、需求挖掘、品牌与工艺讲解、报价应对</li>
+            <li>AI 模拟客户陪练：扮演犹豫、砍价、比竞品、要折扣四类客户</li>
+            <li>真实对话复盘：按质检扣分点生成微课，学自己的错最快</li>
+            <li>HUD 实时提示：眼镜把标准话术推到眼前，新人即战力</li>
+          </ul>
+        </div>
+        <div class="scol"><h4>定制师傅（量房与方案沟通）</h4>
+          <ul>
+            <li>售前话术专项：量房流程话术、工艺答疑、方案价值表达</li>
+            <li>量房信息结构化：口述需求自动转设计brief，设计师零沟通成本</li>
+            <li>专业度质检：每段对话AI评分，漏项定位到句</li>
+            <li>优秀案例库：高分量房片段脱敏沉淀，全网点播学习</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="quotewarn">⚠ 内部沟通注意：人员结构优化属敏感目标，仅在决策层口头沟通，官网与书面材料一律不出现具体数字——本站已按此原则处理。AI 先证明提效，优化动作由管理层基于数据自主决策。</div>
+  </div>
+</section>
+
+<!-- 为什么是我们 -->
+<!-- 云上工作台 -->
+<section id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">06 云上工作台</div>
+      <h2>客户最怕"又多一个软件"——所以我们不添软件，只添一个入口</h2>
+      <p class="sec-sub">现有门店系统、CRM、财务各管一摊，员工要来回切换、老板要看五张报表。云上工作台把它们全部接到同一个界面：数据自动进、报表自动出、跟单自动催。</p>
+    </div>
+    <div class="pains pains-five">
+      <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">店铺与渠道<br>自动接入</h3><p style="font-size:12.5px">150 展厅、95 代理商、抖音/小红书/视频号、天猫、异业推荐——线上线下线索自动汇入一个漏斗</p></div>
+      <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">ERP<br>合同 + 跟单</h3><p style="font-size:12.5px">合同自动关联订单，五节点跟单自动推进，延期提前预警，不用人工催</p></div>
+      <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">CRM<br>客户记忆</h3><p style="font-size:12.5px">接待对话、量房记录、报价历史自动沉淀，客户资料不再"在业务员手机里"</p></div>
+      <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">财务<br>自动对账</h3><p style="font-size:12.5px">收款计划、合同回款、渠道分佣自动对账，可对接用友等国产财务系统导出</p></div>
+      <div class="pain" style="border-top-color:#c9a45c;padding:16px"><h3 style="font-size:15px">员工绩效<br>自动核算</h3><p style="font-size:12.5px">量/质/果/纪四维分自动出，跟单及时率、接待质检分排名到人</p></div>
+    </div>
+    <div class="quotewarn" style="margin-top:20px">✦ 一句话给客户：不换系统、不换流程、不用学新软件——工作台在现有系统之上自动取数，第一周就能看到第一张全景报表。<a href="workbench.html" style="color:#1d5f8a;font-weight:700;margin-left:6px">→ 点开在线演示工作台</a></div>
+  </div>
+</section>
+
+<!-- 顾客决策机制 -->
+<section id="trust" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">07 顾客决策机制</div>
+      <h2>相信柏丽，拥有一个更好的家 —— 让顾客自己决定</h2>
+      <p class="sec-sub">高定客单高、决策重，硬推销只会推走客户。我们把 AI 定位成"顾客的家庭方案顾问"，把"用不用柏丽"的决定权明确交到顾客手里——先信任，再成交，最后是长期关系。</p>
+    </div>
+
+    <div class="stage" style="margin-bottom:16px">
+      <div class="stage-head"><div class="stage-num">1</div><h3>AI 透明介绍员：先讲清边界，不急着卖</h3><div class="from">能做什么、不能做什么、数据怎么用、随时可退出——话术示例："您先让我帮您做一个免费的家庭需求诊断，不合适随时停。"</div></div>
+      <div class="stage-body"><div class="scol"><h4>机制</h4><ul>
+        <li>AI 主动说明服务内容与职责边界</li>
+        <li>数据用途透明告知，顾客可随时退出</li>
+        <li>把决定权显性交给顾客，降低防御</li>
+      </ul></div>
+      <div class="scol"><h4>衡量</h4><ul>
+        <li>KPI：顾客知情决策率、体验满意度</li>
+        <li>不考核转化率——不设"硬推销"</li>
+      </ul></div></div>
+    </div>
+
+    <div class="stage" style="margin-bottom:16px">
+      <div class="stage-head"><div class="stage-num">2</div><h3>低成本体验入口：先感受"更好的家"</h3><div class="from">免费生成"您家的柏丽适配报告"——3 个可立刻改善的家居建议，可带走、可验证</div></div>
+      <div class="stage-body"><div class="scol"><h4>机制</h4><ul>
+        <li>免费家庭需求诊断：风格、预算区间、空间痛点结构化</li>
+        <li>输出可带走的适配报告，不是空承诺</li>
+        <li>体验完再决定是否进入正式服务</li>
+      </ul></div>
+      <div class="scol"><h4>落地</h4><ul>
+        <li>线上：AI 对话 10 分钟生成报告</li>
+        <li>线下：展厅 AI 助手当场出报告，扫码带走</li>
+      </ul></div></div>
+    </div>
+
+    <div class="stage" style="margin-bottom:16px">
+      <div class="stage-head"><div class="stage-num">3</div><h3>显性决策页："我决定试试柏丽"</h3><div class="from">不默认勾选、不藏条款——一个清晰的确认页：服务内容、费用、退出方式、AI 职责边界</div></div>
+      <div class="stage-body"><div class="scol"><h4>机制</h4><ul>
+        <li>四要素列明：内容 / 费用 / 退出 / 边界</li>
+        <li>顾客主动点击确认才进入服务</li>
+        <li>决定权在顾客，柏丽只负责把信息给足</li>
+      </ul></div>
+      <div class="scol"><h4>价值</h4><ul>
+        <li>合规：符合消费者权益保护要求</li>
+        <li>信任：每一步都明明白白，退单纠纷少</li>
+      </ul></div></div>
+    </div>
+
+    <div class="stage" style="margin-bottom:16px">
+      <div class="stage-head"><div class="stage-num">4</div><h3>信任加固：更好的家是累积出来的</h3><div class="from">进度透明、问题可追溯、随时可暂停、一键转人工——让"相信"变成可累积的关系</div></div>
+      <div class="stage-body"><div class="scol"><h4>机制</h4><ul>
+        <li>信任里程碑：第一周回访 · 第一个月总结 · 随时一键转人工</li>
+        <li>3-4 月交付期每个节点自动向顾客推送进度</li>
+        <li>问题可追溯：所有承诺有记录、有对证</li>
+      </ul></div>
+      <div class="scol"><h4>"更好的家"具体化权益</h4><ul>
+        <li>更省时间：AI 跟进、节点推送，不用自己追</li>
+        <li>更少踩坑：德系标准质检 + 报告留证</li>
+        <li>更懂需求：客户记忆沉淀，越用越懂</li>
+        <li>有退出保障：随时暂停、一键转人工</li>
+      </ul></div></div>
+    </div>
+    <div class="quotewarn">✦ 给柏丽的一句话：这一套机制直接接入云上工作台——AI 顾问的每一段对话、每一份报告、每一个信任节点，都自动变成客户档案与质检数据，C 端体验与 B 端管理共用一个数据底座。</div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">08 为什么是我们</div>
+      <h2>三件事，别人凑不齐</h2>
+    </div>
+    <div class="whys">
+      <div class="why"><b>① 系统眼镜一体</b><p>CRM + 监听 + AI 眼镜一套数据底座，柏丽家居体系内共用，以后加品牌不加价。</p></div>
+      <div class="why"><b>② 6 周见数据</b><p>10 展厅试点，先打通线索回传与质检评分，数据不达预期只花一个试点的钱。</p></div>
+      <div class="why"><b>③ 懂出海也懂内销</b><p>我们服务外贸工厂与高端定制的 AI 落地，方法论一样：流程数字化 → AI 接管 → 数据复盘。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>下一步：10 展厅试点，6 周拿数据</h2>
+      <p>第一周交付：柏丽家居 SOP 标准库框架 + 员工监听合规告知书 + CRM 数据对接清单。</p>
+      <a class="btn" href="mailto:hello@qingxiu.tech">预约现场演示（含 AI 眼镜试戴）</a>
+      <span class="lite">杭州青袖科技有限公司 · 本站为柏丽家居定制 · 全链路 AI 管理服务页</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- 官方联系方式 -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h3>官方联系方式</h3>
+      <p class="lead">以下为企查查公示与企业年报公开的联系方式，对外发布前请以柏丽家居书面确认为准。</p>
+      <div class="cgrid">
+        <div class="cc">
+          <span class="badge">运营主体 · 杭州</span>
+          <h4>杭州柏丽贸易有限公司</h4>
+          <p>统一社会信用代码：<span class="code">91330106720055536G</span><br>
+          法定代表人：杨海波　2000-03-02 成立<br>
+          注册地址：浙江省杭州市西湖区杭大路 1 号 C 区第八层 803、807 号（黄龙世纪广场，311000）<br>
+          企业邮箱：<a href="mailto:panyiling@nobiliachina.com.cn">panyiling@nobiliachina.com.cn</a> / <a href="mailto:yangmingming@nobiliachina.com.cn">yangmingming@nobiliachina.com.cn</a><br>
+          公众号：柏欧新天地</p>
+        </div>
+        <div class="cc">
+          <span class="badge">生产主体 · 无锡</span>
+          <h4>柏丽（无锡）定制家居有限公司</h4>
+          <p>统一社会信用代码：<span class="code">91320214MA2032RE91</span><br>
+          法定代表人：伍力　2019-09-12 成立<br>
+          注册地址：无锡市新吴区里河东路 2 号（214100）<br>
+          官网：<a href="https://www.raumplus.cn" target="_blank" rel="noopener">www.raumplus.cn</a>（德禄 raumplus）<br>
+          企业邮箱：<a href="mailto:info@raumplus.cn">info@raumplus.cn</a></p>
+        </div>
+        <div class="cc qr">
+          <img src="img/qr_boli.jpg" alt="柏丽家居官方微信公众号二维码">
+          <p>官方微信 · 扫码关注<br><a href="http://weixin.qq.com/r/mp/DnVje0vEwha9rQ8Y9yAc" target="_blank" rel="noopener" style="color:var(--green)">点此打开 ↗</a></p>
+        </div>
+      </div>
+      <div class="cblank"><b>一处留白：</b>企查查页面的联系电话需会员解锁、截图未包含，因此这里不填任何号码，也不做猜测。门店直线 / 顾问手机号与一个对客业务邮箱，请发我后统一补进所有页面。</div>
+      <div class="demos">
+        <a class="core" href="https://sinyu1998-eng.github.io/boli-home/os/">客户经营系统（获客·说服·管理）</a>
+        <a href="https://sinyu1998-eng.github.io/boli-home/plan/">整体方案总览</a>
+        <a href="https://sinyu1998-eng.github.io/boli-home/plan/live.html">实时方案台</a>
+        <a href="https://sinyu1998-eng.github.io/boli-home/plan/daily.html">接待日报与复盘</a>
+        <a href="https://sinyu1998-eng.github.io/boli-home/plan/cockpit.html">经营参谋 · 订单预警</a>
+        <a href="https://sinyu1998-eng.github.io/boli-home/experience/">现场 3D 体验</a>
+        <a href="structure.html">结构化交付索引 ↗</a>
+        <a href="https://github.com/sinyu1998-eng/boli-home" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>杭州青袖科技有限公司</b> · 全链路 AI 管理 · 外贸副驾 / OEM-ODM 定制 / 账号营销<br>本页面为客户定制演示，数据以实地盘点为准。</div>
+</footer>
+
+</body>
+</html>
