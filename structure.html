@@ -107,7 +107,7 @@ footer a{color:var(--gold2)}
     <p class="sub">这一页把「我们给柏丽做的整套东西」按结构摊开：四大板块、每一页的用途、获客→说服→管理的数据闭环、目录结构、以及还没闭环的决议与待办。点任意板块即可进入对应页面。</p>
     <div class="meta-row">
       <span class="pill">独立仓库 <b>boli-home</b></span>
-      <span class="pill">页面 <b>4 板块 · 16 页</b></span>
+      <span class="pill">页面 <b>4 板块 · 17 页</b></span>
       <span class="pill">闭环 <b>获得 · 说服 · 管理</b></span>
       <span class="pill">数据 <b>浏览器本地 · 演示</b></span>
     </div>
@@ -228,6 +228,7 @@ footer a{color:var(--gold2)}
 └── <span class="d">docs/</span>                 <span class="c"># 结构化文档</span>
     ├── <span class="f">事实校准与业务依据.md</span>
     ├── <span class="f">决议-责任人-时限.md</span>
+    ├── <span class="f">工作群同步简报.md</span>
     └── <span class="f">部署与数据说明.md</span>
     </div>
   </section>
@@ -251,11 +252,12 @@ footer a{color:var(--gold2)}
       <div class="panel">
         <h3>督办清单（点选可勾选，自动保存）</h3>
         <ul class="todo" id="todo">
-          <li data-k="1"><input type="checkbox"><span>补门店直线 / 顾问手机、对客业务邮箱</span><span class="own">柏丽门店 · 定稿前</span></li>
-          <li data-k="2"><input type="checkbox"><span>出《门店录音与会话转写告知书》+ 个人信息合规评估</span><span class="own">云帆法务 · 试点前</span></li>
-          <li data-k="3"><input type="checkbox"><span>提供现有 CRM / ERP 接口清单与只读权限</span><span class="own">柏丽 IT · 对接前</span></li>
-          <li data-k="4"><input type="checkbox"><span>确认 3–5 个小试点客户名单</span><span class="own">双方 · 启动前</span></li>
-          <li data-k="5"><input type="checkbox"><span>品牌与主体书面确认（对外发布前）</span><span class="own">双方 · 发布前</span></li>
+          <li data-k="t01"><input type="checkbox"><span>T-01 补门店直线 / 顾问手机、对客业务邮箱</span><span class="own">柏丽门店 · 定稿前</span></li>
+          <li data-k="t02"><input type="checkbox"><span>T-02 出《门店录音与会话转写告知书》+ 个人信息合规评估</span><span class="own">云帆法务 · 试点前</span></li>
+          <li data-k="t03"><input type="checkbox"><span>T-03 提供现有 CRM / ERP 接口清单与只读权限</span><span class="own">柏丽 IT · 对接前</span></li>
+          <li data-k="t04"><input type="checkbox"><span>T-04 确认 3–5 个小试点客户名单</span><span class="own">双方 · 启动前</span></li>
+          <li data-k="t05"><input type="checkbox"><span>T-05 三墩展厅完整门牌号、营业时间、预约制规则</span><span class="own">柏丽门店 · 定稿前</span></li>
+          <li data-k="t06"><input type="checkbox"><span>T-06 品牌与主体书面确认（对外发布前）</span><span class="own">双方 · 发布前</span></li>
         </ul>
       </div>
     </div>
@@ -288,7 +290,7 @@ footer a{color:var(--gold2)}
 
 <script>
 (function(){
-  var KEY='boli_structure_todo_v1', saved={};
+  var KEY='boli_structure_todo_v2', saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
   var lis=[].slice.call(document.querySelectorAll('#todo li'));
   lis.forEach(function(li){
